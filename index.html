@@ -36,9 +36,28 @@ h1{font-size:clamp(28px,6vw,48px);line-height:1.25;margin:0;color:#d9587d}
 .footer{margin-top:22px;font-size:13px;color:#bd8a99}
 @media(max-width:480px){.card{min-height:500px;padding:25px 18px}.cover-content,.surprise{min-height:420px}.banner{padding:18px 16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-</style>
+.music-toggle {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 100;
+  border: none;
+  border-radius: 30px;
+  padding: 11px 16px;
+  background: #ff8eae;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px #f4a5b755;
+}</style>
 </head>
 <body>
+  <audio id="bgMusic" src="./xiaojiwo.mp3"
+       preload="auto" loop></audio>
+
+<button id="musicToggle" class="music-toggle">
+  🎵 音乐播放中
+</button>
 <div id="hearts" aria-hidden="true"></div>
 <main class="scene">
   <section class="card">
@@ -75,7 +94,38 @@ h1{font-size:clamp(28px,6vw,48px);line-height:1.25;margin:0;color:#d9587d}
 </main>
 <script>
 const cover=document.getElementById('cover'), surprise=document.getElementById('surprise'), letter=document.getElementById('letterPage');
-document.getElementById('open').addEventListener('click',()=>{cover.classList.add('hidden');surprise.classList.remove('hidden');});
+const music = document.getElementById('bgMusic');
+const musicToggle = document.getElementById('musicToggle');
+
+music.volume = 0.5;
+
+// 点击惊喜封面，启动音乐
+document.getElementById('open').addEventListener('click', async () => {
+  cover.classList.add('hidden');
+  surprise.classList.remove('hidden');
+
+  try {
+    await music.play();
+    musicToggle.textContent = '🎵 音乐播放中';
+  } catch (error) {
+    musicToggle.textContent = '🔇 点击播放音乐';
+  }
+});
+
+// 音乐播放与暂停
+musicToggle.addEventListener('click', async () => {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicToggle.textContent = '🎵 音乐播放中';
+    } catch (error) {
+      musicToggle.textContent = '🔇 点击播放音乐';
+    }
+  } else {
+    music.pause();
+    musicToggle.textContent = '🔇 音乐已暂停';
+  }
+});
 document.getElementById('continue').addEventListener('click',()=>{surprise.classList.add('hidden');letter.classList.remove('hidden');});
 const hearts=document.getElementById('hearts');
 for(let i=0;i<18;i++){const el=document.createElement('div');el.className='float';el.textContent=['♡','✦','❄','♥','✧'][i%5];el.style.left=(Math.random()*100)+'vw';el.style.fontSize=(14+Math.random()*22)+'px';el.style.animationDuration=(12+Math.random()*15)+'s';el.style.animationDelay=(-Math.random()*24)+'s';el.style.color=['#f08eaa','#e9b66e','#9fc8d8'][i%3];hearts.appendChild(el)}
