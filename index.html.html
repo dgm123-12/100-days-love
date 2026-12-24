@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#fff0f4" />
+<title>100天纪念日暨2027年元旦快乐</title>
+<style>
+:root{--pink:#ff7fa5;--red:#e85d7d;--cream:#fffaf3;--ink:#744b59}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#fff 0 2px,transparent 3px),linear-gradient(135deg,#ffe8ef,#fff4df 55%,#eaf7ff);overflow-x:hidden}
+.scene{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px;position:relative;isolation:isolate}
+.card{width:min(760px,100%);min-height:540px;background:rgba(255,255,255,.82);border:2px solid rgba(255,255,255,.95);border-radius:30px;box-shadow:0 24px 70px rgba(188,105,131,.2);padding:clamp(26px,6vw,58px);text-align:center;position:relative;overflow:hidden;backdrop-filter:blur(8px)}
+.card:before,.card:after{content:"✦　♡　✦";position:absolute;color:#f5a5bb;font-size:22px;opacity:.55}.card:before{top:18px;left:22px}.card:after{bottom:18px;right:22px}
+.cover-content{display:flex;min-height:420px;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.eyebrow{letter-spacing:.22em;font-size:13px;color:#c47a91}
+h1{font-size:clamp(28px,6vw,48px);line-height:1.25;margin:0;color:#d9587d}
+.sub{font-size:16px;line-height:1.8;color:#9c7180}
+.open-link{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:999px;background:linear-gradient(100deg,#ff8eae,#ffb6a3);color:white;text-decoration:none;font-weight:700;box-shadow:0 9px 22px #f4a5b7aa;transition:.2s;cursor:pointer;border:0;font-size:17px}
+.open-link:hover{transform:translateY(-3px);box-shadow:0 13px 25px #f4a5b7bb}
+.hidden{display:none!important}
+.banner-wrap{min-height:190px;display:flex;align-items:center;justify-content:center;overflow:visible;margin:12px 0 18px}
+.banner{display:inline-block;padding:22px 28px;border-radius:22px;background:linear-gradient(110deg,#ff8eaa,#ffc28d);color:#fff;box-shadow:0 12px 28px #f3a4b588;font-size:clamp(27px,6vw,44px);font-weight:900;letter-spacing:.06em;transform:scale(2.2);opacity:0;animation:bannerPop 1.5s cubic-bezier(.2,.8,.25,1) forwards}
+@keyframes bannerPop{0%{transform:scale(2.2);opacity:0}18%{opacity:1}68%{transform:scale(.92)}84%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.surprise{min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.small-note{font-size:15px;color:#b17b8c}
+.letter{max-width:590px;margin:0 auto;text-align:left;background:#fffdf9;border:1px solid #f8dce4;border-radius:22px;padding:clamp(24px,5vw,42px);box-shadow:0 10px 30px #d98ca322;line-height:2.15;font-size:clamp(16px,2.5vw,19px);animation:fadeUp .8s ease both}
+.letter .greeting{font-size:22px;color:#db6686;font-weight:800;margin-bottom:12px}
+.letter p{margin:0 0 14px}
+.signature{text-align:right;color:#d45d80;font-weight:800;margin-top:25px}
+.ending{margin-top:20px;color:#c47a91;font-size:14px;text-align:center}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.float{position:fixed;z-index:-1;pointer-events:none;animation:drift linear infinite;opacity:.7}
+@keyframes drift{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-15vh) rotate(360deg)}}
+.sparkle{display:inline-block;animation:twinkle 1.7s ease-in-out infinite alternate}@keyframes twinkle{to{transform:scale(1.3) rotate(12deg);opacity:.55}}
+.footer{margin-top:22px;font-size:13px;color:#bd8a99}
+@media(max-width:480px){.card{min-height:500px;padding:25px 18px}.cover-content,.surprise{min-height:420px}.banner{padding:18px 16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="hearts" aria-hidden="true"></div>
+<main class="scene">
+  <section class="card">
+    <div id="cover" class="cover-content">
+      <div class="eyebrow">A LITTLE SURPRISE FOR YOU</div>
+      <div style="font-size:58px;line-height:1">🎁💗🎄</div>
+      <h1>给小宝的一份<br>特别惊喜</h1>
+      <div class="sub">一百天的心动，和新一年的期待<br>有一份小小的礼物，想亲手送给你。</div>
+      <button class="open-link" id="open">点开有惊喜 <span class="sparkle">✧</span></button>
+      <div class="footer">轻轻点开，收下一份来自远方的爱 ♡</div>
+    </div>
+
+    <div id="surprise" class="surprise hidden">
+      <div class="eyebrow">100 DAYS WITH YOU · 2027 NEW YEAR</div>
+      <div class="banner-wrap"><div class="banner">小宝节日快乐！</div></div>
+      <div style="font-size:38px">💖 🥂 🎆</div>
+      <div class="small-note">虽然隔着距离，但我的喜欢一直在你身边。</div>
+      <button class="open-link" id="continue">继续点击 <span>♡</span></button>
+    </div>
+
+    <div id="letterPage" class="hidden">
+      <div class="eyebrow" style="margin:8px 0 22px">TO MY DEAREST 宝宝</div>
+      <article class="letter">
+        <div class="greeting">亲爱的小宝：</div>
+        <p>今年是非同寻常的一年，遇见你是我的福分，是我这辈子最开心的事情。</p>
+        <p>不知不觉，我们已经认识一百天啦！虽然我们暂时身处两地，但每一次聊天、每一句关心、每一份想念，都让我觉得你就在我身边。</p>
+        <p>新的一年，希望我们继续分享生活里的小事，一起奔赴更多值得期待的日子。愿你平安、快乐、被爱包围；也愿我们的距离慢慢缩短，见面的日子越来越近。</p>
+        <p>一百天是一个可爱的开始，往后的每一天，我也想继续认真喜欢你。新年快乐，我的小宝！</p>
+        <div class="signature">你的宝宝（弟弟）</div>
+      </article>
+      <div class="ending">✨ 100天快乐 · 2027元旦快乐 ✨<br>愿下一次倒数，我们就在彼此身边。</div>
+    </div>
+  </section>
+</main>
+<script>
+const cover=document.getElementById('cover'), surprise=document.getElementById('surprise'), letter=document.getElementById('letterPage');
+document.getElementById('open').addEventListener('click',()=>{cover.classList.add('hidden');surprise.classList.remove('hidden');});
+document.getElementById('continue').addEventListener('click',()=>{surprise.classList.add('hidden');letter.classList.remove('hidden');});
+const hearts=document.getElementById('hearts');
+for(let i=0;i<18;i++){const el=document.createElement('div');el.className='float';el.textContent=['♡','✦','❄','♥','✧'][i%5];el.style.left=(Math.random()*100)+'vw';el.style.fontSize=(14+Math.random()*22)+'px';el.style.animationDuration=(12+Math.random()*15)+'s';el.style.animationDelay=(-Math.random()*24)+'s';el.style.color=['#f08eaa','#e9b66e','#9fc8d8'][i%3];hearts.appendChild(el)}
+</script>
+</body>
+</html>
