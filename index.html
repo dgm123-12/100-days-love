@@ -12,7 +12,49 @@ body{margin:0;min-height:100vh;font-family:"PingFang SC","Microsoft YaHei",syste
 .scene{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px;position:relative;isolation:isolate}
 .card{width:min(760px,100%);min-height:540px;background:rgba(255,255,255,.82);border:2px solid rgba(255,255,255,.95);border-radius:30px;box-shadow:0 24px 70px rgba(188,105,131,.2);padding:clamp(26px,6vw,58px);text-align:center;position:relative;overflow:hidden;backdrop-filter:blur(8px)}
 .card:before,.card:after{content:"✦　♡　✦";position:absolute;color:#f5a5bb;font-size:22px;opacity:.55}.card:before{top:18px;left:22px}.card:after{bottom:18px;right:22px}
-.cover-content{display:flex;min-height:420px;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.cover-content {
+  display: flex;
+  min-height: 520px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 30px 20px;
+  border-radius: 22px;
+
+  /* 照片背景 */
+  background:
+    linear-gradient(
+      rgba(30, 15, 15, 0.32),
+      rgba(30, 15, 15, 0.42)
+    ),
+    url("./fengmian.webp");
+
+  background-size: cover;
+  background-position: center 58%;
+  background-repeat: no-repeat;
+}
+
+/* 封面文字调整为白色 */
+.cover-content .eyebrow {
+  color: #fff4e9;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.cover-content h1 {
+  color: #fff;
+  text-shadow: 0 3px 12px rgba(0,0,0,0.5);
+}
+
+.cover-content .sub {
+  color: #fff8f2;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.65);
+}
+
+.cover-content .footer {
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
 .eyebrow{letter-spacing:.22em;font-size:13px;color:#c47a91}
 h1{font-size:clamp(28px,6vw,48px);line-height:1.25;margin:0;color:#d9587d}
 .sub{font-size:16px;line-height:1.8;color:#9c7180}
